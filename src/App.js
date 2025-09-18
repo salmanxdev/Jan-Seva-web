@@ -1,23 +1,30 @@
-import logo from './logo.svg';
 import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Main from './layout/main/main';
+import DashboardPage from './page/dashboard-page/dashboardPage';
+import ReportsPage from './page/reports-page/reportsPage';
+import DepartmentPage from './page/department-page/departmentPage';
+import AnalyticsPage from './page/analytics-page/analyticsPage';
+import AlertsnLogPage from './page/alertsnlog-page/alertsnlogPage';
+import SettingsPage from './page/settings-page/settingsPage';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <BrowserRouter>
+        <Routes>
+          {/* Layout wrapper */}
+          <Route path='/' element={<Main />}>
+            {/* Nested routes */}
+            <Route path='dashboard' element={<DashboardPage />} />
+            <Route path='reports' element={<ReportsPage />} />
+            <Route path='department' element={<DepartmentPage />} />
+            <Route path='analytics' element={<AnalyticsPage />} />
+            <Route path='alerts' element={<AlertsnLogPage />} />
+            <Route path='settings' element={<SettingsPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
