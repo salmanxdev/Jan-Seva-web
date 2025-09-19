@@ -1,52 +1,46 @@
-import React, { useEffect } from 'react';
+// LoginPage.js
+import React, { useState } from "react";
+import "./loginPage.css";
+import { handleLogin } from "./login";  // 👈 import the function
 
-import { Link, useNavigate } from 'react-router-dom';
-import './loginPage.css';
+const LoginPage = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-function LoginPage() {
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const handlePopState = () => {
-      navigate("/", { replace: true }); // redirect back to Landing Page
-    };
-
-    window.addEventListener("popstate", handlePopState);
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-    };
-  }, [navigate]);
+  const onSubmit = async (e) => {
+    e.preventDefault(); // stops page reload
+    await handleLogin(email, password);
+  };
 
   return (
-    <section className="login-wrapper">
-      <div className="login-left">
-        <div className='left-login-container' >
-
-
-          <h1 className="login-title">Welcome To Allynet</h1>
-
-          <div className="login-inputs">
-            <input className="login-input" type="email" placeholder="Email" />
-            <input className="login-input" type="password" placeholder="Password" />
-            <a style={{color:"blue"}}>Forget Password ?</a>
-          </div>
-
-
-          <div className="login-buttons">
-            <Link to="/" className="login-btn login-btn-primary">
-              Log In
-            </Link>
-            <Link to="/loginas" className="login-btn login-btn-secondary">
-              Create New Account
-            </Link>
-          </div>
-        </div>
+    <div className="login-container">
+      <div className="left-shapes">
+        <div className="shape blue"></div>
+        <div className="shape black"></div>
       </div>
-      <div className="right-section">
-        <img src="/assets/login.png" alt="login"/>
+
+      <div className="login-box">
+        <h1 className="title">LOGIN</h1>
+        <form className="loginsection" onSubmit={onSubmit}>
+          <input
+            className="email"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}  // 👈 state updates
+          />
+          <input
+            className="password"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}  // 👈 state updates
+          />
+          <input className="submit" type="submit" value="Login" />
+        </form>
       </div>
-    </section>
+    </div>
   );
-}
+};
 
 export default LoginPage;

@@ -1,136 +1,146 @@
-.login-wrapper {
-  background-color: black;
+/* Container */
+.login-container {
   display: flex;
   height: 100vh;
   width: 100%;
+  background: #fff;
+  flex-direction: column; /* default: mobile stack */
 }
 
-.login-left {
+/* Left Shapes */
+.left-shapes {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px; /* keeps some height for shapes */
+}
+
+.shape {
+  position: absolute;
+  width: 400px;
+  height: 500px;
+  border-radius: 20px;
+}
+
+.shape.blue {
+  background-color: #265eb9;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(140deg);
+}
+
+.shape.black {
+  background-color: #000;
+  z-index: 2;
+  top: 55%;
+  left: 55%;
+  transform: translate(-50%, -50%) rotate(155deg);
+}
+
+/* Login Box */
+.login-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px;
+}
+
+.title {
+  color: #265eb9;
+  font-size: 32px;
+  font-weight: bold;
+  margin-left: 20px;
+  margin-bottom: 30px;
+  z-index: 3;
+}
+
+/* Login Section */
+.loginsection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loginsection input {
+  padding: 12px;
+  border: 2px solid #265eb9;
+  border-radius: 20px;
+  outline: none;
+  width: 280px;
+  font-size: 14px;
+}
+
+/* Submit Button */
+.loginsection .submit {
+  margin-top: 10px;
+  background-color: #265eb9;
   color: white;
-  width: 60%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: none;
+  margin-left: 10px;
+  border-radius: 20px;
+  padding: 12px 30px;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: 0.3s;
 }
 
-.login-left h1 {
-  font-size: 2rem;
-  font-weight: 600;
-  margin: 1px 0;
+.loginsection .submit:hover {
+  background-color: #163a70;
 }
 
-.left-login-container{
-  width: 65%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin: 0 auto;
-}
-
-
-.login-right {
-  width: 40;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-
-.login-right img {
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Input wrapper */
-.login-inputs {
-  display: flex;
-  gap: 1.5rem;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-/* Shared input style */
-.login-input {
-  width: 100%;
-  box-sizing: border-box;
-  background-color: transparent;
-  border: 2px solid #6c6c6c;
-  color: #6c6c6c;
-  border-radius: 40px;
-  font-size: 18px;
-  padding: 0 1.5rem;
-  height: 55px;
-}
-
-/* Buttons wrapper */
-.login-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* Shared button style */
-.login-btn {
-  box-sizing: border-box;
-  display: flex;
-  border-radius: 40px;
-  text-decoration: none;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  height: 55px;
-}
-
-/* Primary login button */
-.login-btn-primary {
-  background-color: #d9d9d9;
-  border: 2px solid #ffffff;
-  color: #000000;
-}
-
-/* Secondary (create account) button */
-.login-btn-secondary {
-  background-color: transparent;
-  border: 2px solid #ffffff;
-  color: #ffffff;
-}
-
-.login-forget {
-  text-align: right;
-  margin: 0 120px;
-}
-
-/* Mobile responsiveness */
-@media (max-width: 768px) {
-  .login-wrapper {
-    flex-direction: column;
-    width: 90%;
-    margin: 0 auto;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    min-height: auto;
+/* -------------------- */
+/* Desktop layout fix   */
+/* -------------------- */
+@media (min-width: 768px) {
+  .login-container {
+    flex-direction: row; /* side by side */
   }
 
-  .login-left,
-  .login-right {
-    width: 100%;
-    padding: 20px;
+  .shape.blue {
+    top: 300px;
+    left: -150px;
+    transform: rotate(140deg);
   }
 
-  .login-right img {
-    height: 200px;
-    width: auto;
-    max-width: 90%;
-    object-fit: contain;
-    margin: 0 auto;
+  .shape.black {
+    top: 400px;
+    left: -180px;
+    transform: rotate(155deg);
   }
 
-  .login-input,
-  .login-btn,
-  .login-forget {
-    margin-left: auto;
-    margin-right: auto;
+  .title {
+    margin-left: 100px;
+  }
+}
+@media (min-width: 768px) {
+  .login-container {
+    flex-direction: row;   /* side by side */
+    align-items: center;   /* ✅ vertical center */
+  }
+
+  .shape.blue {
+    top: -950px;
+    left: -760px;
+    height: 1500px;
+    width: 700px;
+    transform: rotate(128deg);
+  }
+
+  .shape.black {
+    top: -1000px;
+    left: -720px;
+    height: 1600px;
+    width: 700px;
+    transform: rotate(140deg);
+  }
+
+  .title {
+    margin-left: 100px;
   }
 }

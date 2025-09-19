@@ -1,8 +1,9 @@
+// src/page/auth/login.js
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth, db } from "./firebase";
+import { auth, db } from "../../firebase";
 import { doc, getDoc } from "firebase/firestore";
 
-async function handleLogin(email, password) {
+export async function handleLogin(email, password) {
   try {
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     const uid = userCredential.user.uid;
@@ -18,5 +19,6 @@ async function handleLogin(email, password) {
     }
   } catch (error) {
     console.error(error.message);
+    alert(error.message);
   }
 }
