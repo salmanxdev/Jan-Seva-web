@@ -32,34 +32,26 @@ const LoginPage = () => {
       setUid(result.uid);
       setRole(result.role);
 
-      // ✅ Save login state
+      // ✅ Save login state in localStorage
       localStorage.setItem("uid", result.uid);
       localStorage.setItem("role", result.role);
       localStorage.setItem("isLoggedIn", "true");
       setLoggedIn(true);
 
-      // ✅ Trigger custom event so App.js updates immediately
+      // ✅ Notify App.js immediately
       window.dispatchEvent(new Event("loginStateChanged"));
-
-      alert(
-        `✅ Login Success!\nUID: ${result.uid}\nRole: ${result.role}\nNavigating to dashboard...`
-      );
     } catch (err) {
       console.error("🔥 Login error:", err);
       setError(err.message || "Login failed");
-
-      alert(
-        `❌ Login Failed!\nError: ${err.message || "Unknown error"}\nEmail tried: ${email}`
-      );
     } finally {
       setLoading(false);
     }
   };
 
-  // ✅ redirect after state updates
+  // ✅ Redirect after login → reports page
   useEffect(() => {
     if (loggedIn) {
-      navigate("/dashboard");
+      navigate("/reports");
     }
   }, [loggedIn, navigate]);
 

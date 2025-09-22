@@ -16,12 +16,10 @@ function App() {
   );
 
   useEffect(() => {
-    // ✅ Listen for storage updates
     const handleStorageChange = () => {
       setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
     };
 
-    // ✅ Listen for custom "loginStateChanged" event (from LoginPage)
     const handleCustomEvent = () => {
       setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
     };
@@ -42,7 +40,7 @@ function App() {
           {/* Login route */}
           <Route
             path="/login"
-            element={isLoggedIn ? <Navigate to="/dashboard" /> : <LoginPage />}
+            element={isLoggedIn ? <Navigate to="/reports" /> : <LoginPage />}
           />
 
           {/* Protected routes */}
@@ -54,7 +52,8 @@ function App() {
               <Route path="analytics" element={<AnalyticsPage />} />
               <Route path="alerts" element={<AlertsnLogPage />} />
               <Route path="settings" element={<SettingsPage />} />
-              <Route index element={<Navigate to="dashboard" />} />
+              {/* ✅ Default page after login → reports */}
+              <Route index element={<Navigate to="reports" />} />
             </Route>
           ) : (
             <Route path="*" element={<Navigate to="/login" />} />
