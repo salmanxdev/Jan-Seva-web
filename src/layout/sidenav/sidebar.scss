@@ -37,13 +37,24 @@
         color: white;
         width: 70%;
       }
+
+      &.active {
+        background-color: #265eb9;
+        color: white;
+        width: 70%;
+
+        .sidebar-icon {
+          filter: brightness(0) invert(1); // icon turns white
+        }
+      }
     }
-/*
-    .active-page {
-      background: #d8e6ee70;
-      color: black;
+
+    .sidebar-icon {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      vertical-align: middle;
     }
-    */
 
     .line {
       width: 100%;
