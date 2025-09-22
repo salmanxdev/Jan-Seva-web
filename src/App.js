@@ -10,7 +10,7 @@ import SettingsPage from './page/settings-page/settingsPage';
 import LoginPage from './page/auth/loginPage';
 
 function App() {
-  // simulate login check from localStorage
+  // ✅ dynamically read login state from localStorage
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 
   return (
@@ -18,9 +18,12 @@ function App() {
       <BrowserRouter>
         <Routes>
           {/* Login route */}
-          <Route path="/login" element={isLoggedIn ? <Navigate to="/dashboard" /> : <LoginPage />} />
+          <Route
+            path="/login"
+            element={isLoggedIn ? <Navigate to="/dashboard" /> : <LoginPage />}
+          />
 
-          {/* Protected routes (only if logged in) */}
+          {/* Protected routes */}
           {isLoggedIn ? (
             <Route path="/" element={<Main />}>
               <Route path="dashboard" element={<DashboardPage />} />
@@ -29,10 +32,9 @@ function App() {
               <Route path="analytics" element={<AnalyticsPage />} />
               <Route path="alerts" element={<AlertsnLogPage />} />
               <Route path="settings" element={<SettingsPage />} />
-              <Route index element={<Navigate to="/dashboard" />} /> {/* default inside Main */}
+              <Route index element={<Navigate to="dashboard" />} />
             </Route>
           ) : (
-            // if not logged in, redirect everything to login
             <Route path="*" element={<Navigate to="/login" />} />
           )}
         </Routes>

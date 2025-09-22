@@ -1,7 +1,6 @@
-// src/page/auth/login.js
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth, db } from "../../firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc, collection, query, where, getDocs } from "firebase/firestore";
 
 /**
  * Handles user login with Firebase Auth and Firestore role check.
@@ -11,35 +10,49 @@ import { doc, getDoc } from "firebase/firestore";
  */
 export async function handleLogin(email, password, navigate) {
   try {
-    // 1️⃣ Sign in with Firebase Auth
+    console.log("🔹 Attempting login for:", email);
+
+    // 1️⃣ Firebase Auth login
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     const uid = userCredential.user.uid;
+    console.log("✅ Auth success, UID:", uid);
 
-    console.log("Logged-in UID:", uid);
+    // 2️⃣ Try Firestore users collection
+    let role = null;
+    let userDoc = await getDoc(doc(db, "users", uid));
 
-    // 2️⃣ Fetch Firestore user document
-    const userDoc = await getDoc(doc(db, "users", uid));
+    if (userDoc.exists()) {
+      role = userDoc.data().role;
+      console.log("✅ Found role in Firestore:", role);
+    } else {
+      console.warn("⚠️ No doc at /users/" + uid + ", trying query by uid field…");
+      const q = query(collection(db, "users"), where("uid", "==", uid));
+      const snap = await getDocs(q);
 
-    if (!userDoc.exists()) {
-      alert("No user data found in Firestore.");
-      return;
+      if (!snap.empty) {
+        role = snap.docs[0].data().role;
+        console.log("✅ Found role via query:", role);
+      } else {
+        throw new Error("No user data found in Firestore for UID: " + uid);
+      }
     }
 
-    const role = userDoc.data().role;
-
-    // 3️⃣ Optionally store role in localStorage for UI purposes
+    // 3️⃣ Save
+    localStorage.setItem("uid", uid);
     localStorage.setItem("role", role);
 
-    // 4️⃣ Navigate using React Router after successful login
+    // 4️⃣ Navigate
     if (role === "admin") {
-      navigate("/dashboard");   // admin route
+      navigate("/dashboard");
     } else if (role === "department") {
-      navigate("/department");  // department route
+      navigate("/department");
     } else {
-      alert("You are not authorized to access this dashboard.");
+      throw new Error("Unauthorized role: " + role);
     }
-  } catch (error) {
-    console.error("Login error:", error.message);
-    alert(error.message);
+
+    return { success: true, uid, role };
+  } catch (err) {
+    console.error("🔥 handleLogin error:", err);
+    throw err; // pass back to LoginPage
   }
 }

@@ -7,21 +7,58 @@ const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [uid, setUid] = useState("");
+  const [role, setRole] = useState("");
+  const [loggedIn, setLoggedIn] = useState(false); // ✅ reactive state
 
-  const navigate = useNavigate(); // React Router navigation
+  const navigate = useNavigate();
 
   const onSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
+    setUid("");
+    setRole("");
+
     try {
-      await handleLogin(email, password, navigate); // ✅ pass navigate
+      const result = await handleLogin(email, password, navigate);
+      if (!result || !result.uid || !result.role) {
+        throw new Error("Login succeeded but UID/Role missing");
+      }
+
+      setUid(result.uid);
+      setRole(result.role);
+
+      // ✅ Save login state in localStorage
+      localStorage.setItem("uid", result.uid);
+      localStorage.setItem("role", result.role);
+      localStorage.setItem("isLoggedIn", "true");
+      setLoggedIn(true); // ✅ update reactive state
+
+      alert(
+        `✅ Login Success!\nUID: ${result.uid}\nRole: ${result.role}\nNavigating to dashboard...`
+      );
+
+      navigate("/dashboard");
+
     } catch (err) {
-      console.error(err);
-      alert(err.message || "Login failed");
+      console.error("🔥 Login error:", err);
+      setError(err.message || "Login failed");
+
+      alert(
+        `❌ Login Failed!\nError: ${err.message || "Unknown error"}\nEmail tried: ${email}`
+      );
     } finally {
       setLoading(false);
     }
   };
+
+  // If already loggedIn state is true, redirect to dashboard
+  if (loggedIn) {
+    navigate("/dashboard");
+    return null;
+  }
 
   return (
     <div className="login-container">
@@ -32,6 +69,11 @@ const LoginPage = () => {
 
       <div className="login-box">
         <h1 className="title">LOGIN</h1>
+
+        {error && <p style={{ color: "red" }}>Error: {error}</p>}
+        {uid && <p style={{ color: "green" }}>UID: {uid}</p>}
+        {role && <p style={{ color: "blue" }}>Role: {role}</p>}
+
         <form className="loginsection" onSubmit={onSubmit}>
           <input
             className="email"
