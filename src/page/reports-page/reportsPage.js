@@ -7,10 +7,10 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 const ReportsPage = () => {
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(""); // display Firestore/Auth errors
-  const [role, setRole] = useState("");   // store user role
+  const [error, setError] = useState("");
+  const [role, setRole] = useState("");
 
-  // 🔹 Filters
+  // Filters
   const [category, setCategory] = useState("Category");
   const [timestamp, setTimestamp] = useState("Timestamp");
   const [area, setArea] = useState("");
@@ -21,7 +21,7 @@ const ReportsPage = () => {
     setOpenDropdown(openDropdown === name ? null : name);
   const closeDropdown = () => setOpenDropdown(null);
 
-  // 🔹 Fetch reports once user is logged in
+  // Fetch reports once user is logged in
   useEffect(() => {
     const auth = getAuth();
 
@@ -32,20 +32,22 @@ const ReportsPage = () => {
         return;
       }
 
-      console.log("Logged-in UID:", user.uid);
-
       try {
         setLoading(true);
         setError("");
 
-        // Optionally fetch role from Firestore if needed
         const userDoc = await getDocs(collection(db, "users"));
         const currentUser = userDoc.docs.find((d) => d.id === user.uid);
         if (currentUser) setRole(currentUser.data().role || "");
 
         const q = query(collection(db, "reports"), orderBy("createdAt", "desc"));
         const snap = await getDocs(q);
-        const data = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+        const data = snap.docs.map((doc) => ({
+          id: doc.id,
+          _selectedStatus: "Update Status",
+          _selectedDepartment: "Assign Department",
+          ...doc.data(),
+        }));
         setReports(data);
       } catch (err) {
         console.error("Error fetching reports:", err);
@@ -58,7 +60,7 @@ const ReportsPage = () => {
     return () => unsubscribe();
   }, []);
 
-  // 🔹 Filtering logic
+  // Filtering logic
   const filteredReports = reports.filter((report) => {
     const q = queryText.toLowerCase();
 
@@ -70,8 +72,7 @@ const ReportsPage = () => {
       (() => {
         if (!report.createdAt) return false;
         const daysAgo = Math.floor(
-          (Date.now() - report.createdAt.seconds * 1000) /
-            (1000 * 60 * 60 * 24)
+          (Date.now() - report.createdAt.seconds * 1000) / (1000 * 60 * 60 * 24)
         );
         if (timestamp === "Latest") return daysAgo === 0;
         if (timestamp === "1 day ago") return daysAgo === 1;
@@ -80,8 +81,7 @@ const ReportsPage = () => {
         return false;
       })();
 
-    const matchArea =
-      !area || report.areaPincode?.toString().includes(area);
+    const matchArea = !area || report.areaPincode?.toString().includes(area);
 
     const matchSearch =
       !queryText ||
@@ -92,9 +92,19 @@ const ReportsPage = () => {
     return matchCategory && matchTimestamp && matchArea && matchSearch;
   });
 
+  // Update selected status or department
+  const updateReportField = (reportId, field, value) => {
+    setReports((prev) =>
+      prev.map((r) =>
+        r.id === reportId ? { ...r, [field]: value } : r
+      )
+    );
+    closeDropdown();
+  };
+
   return (
     <div className="ReportsPage">
-      {/* 🔹 Filter buttons + search */}
+      {/* Filter buttons + search */}
       <div className="btn-search">
         <div className="button-row">
           {/* Category filter */}
@@ -164,21 +174,19 @@ const ReportsPage = () => {
           />
         </div>
 
-        {/* 🔍 Search box */}
+        {/* Search box (no image) */}
         <div className="sch">
-          <div className="search-wrapper">
-            <input
-              className="search"
-              type="text"
-              value={queryText}
-              onChange={(e) => setQueryText(e.target.value)}
-              placeholder="Search reports..."
-            />
-          </div>
+          <input
+            className="search"
+            type="text"
+            value={queryText}
+            onChange={(e) => setQueryText(e.target.value)}
+            placeholder="Search reports..."
+          />
         </div>
       </div>
 
-      {/* 🔹 Report Cards */}
+      {/* Report Cards */}
       <div className="results">
         {loading ? (
           <p>Loading reports...</p>
@@ -202,14 +210,66 @@ const ReportsPage = () => {
                 </p>
                 <p>
                   <b>Date:</b>{" "}
-                  {new Date(
-                    report.createdAt?.seconds * 1000
-                  ).toLocaleDateString()}
+                  {new Date(report.createdAt?.seconds * 1000).toLocaleDateString()}
                 </p>
               </div>
+
+              {/* Report Actions */}
               <div className="report-actions">
-                <button className="btn-update">Update Status</button>
-                <button className="btn-assign">Assign Department</button>
+                {/* Update Status Dropdown */}
+                <div className="dropdown">
+                  <button
+                    className="active-filter btn-update"
+                    onClick={() => toggleDropdown(`status-${report.id}`)}
+                  >
+                    {report._selectedStatus}
+                  </button>
+                  {openDropdown === `status-${report.id}` && (
+                    <div className="dropdown-content">
+                      {[
+                        "Verification & Assignment",
+                        "Action Scheduled",
+                        "Work in Progress",
+                        "Resolved & Closed",
+                      ].map((option) => (
+                        <div
+                          key={option}
+                          onClick={() =>
+                            updateReportField(report.id, "_selectedStatus", option)
+                          }
+                        >
+                          {option}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Assign Department Dropdown */}
+                <div className="dropdown">
+                  <button
+                    className="active-filter btn-assign"
+                    onClick={() => toggleDropdown(`department-${report.id}`)}
+                  >
+                    {report._selectedDepartment}
+                  </button>
+                  {openDropdown === `department-${report.id}` && (
+                    <div className="dropdown-content">
+                      {["Electricity Department", "PWD", "Municipal Corporation"].map(
+                        (option) => (
+                          <div
+                            key={option}
+                            onClick={() =>
+                              updateReportField(report.id, "_selectedDepartment", option)
+                            }
+                          >
+                            {option}
+                          </div>
+                        )
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           ))

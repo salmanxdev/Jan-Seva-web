@@ -1,7 +1,6 @@
-/* 🔹 Reset styles (avoid alumni-specific name) */
 .ReportsPage {
   all: unset;
-  display: block; /* ensure page itself behaves normally */
+  display: block; 
   padding: 10px;
   font-family: Arial, sans-serif;
 }
@@ -32,10 +31,10 @@
   color: #fff;
 }
 
-/* 🔹 Dropdown menu (React will mount/unmount it) */
+/* 🔹 Dropdown menu */
 .dropdown-content {
   position: absolute;
-  top: 110%; /* just below the button */
+  top: 110%;
   left: 0;
   background-color: #ffffff;
   min-width: 140px;
@@ -94,7 +93,7 @@
 
 /* 🔹 Area input (pincode) */
 .area-input {
-  width: 110px;            /* enough for 6 digits */
+  width: 110px;
   padding: 6px 10px;
   font-size: 14px;
   border: 1px solid #636363;
@@ -139,14 +138,14 @@
   gap: 8px;
 }
 
-/* Buttons */
-.btn-update,
-.btn-assign {
+/* Buttons for Update Status & Assign Department */
+.active-filter.btn-update,
+.active-filter.btn-assign {
   padding: 6px 12px;
   border-radius: 20px;
   border: 1px solid #265eb9;
-  background: #fff;
-  color: #265eb9;
+  background: #000;
+  color: #fff;
   cursor: pointer;
   font-size: 13px;
   transition: 0.2s;
@@ -154,48 +153,12 @@
   white-space: nowrap;
 }
 
-.btn-update:hover,
-.btn-assign:hover {
-  background: #265eb9;
-  color: #fff;
-}
-/* Highlight selected option */
-.dropdown-content .selected {
-  background-color: #265eb9;
-  color: #fff;
-  font-weight: bold;
+.active-filter.btn-update:hover,
+.active-filter.btn-assign:hover {
+  background: #fff;
+  color: #000;
 }
 
-/* Highlight button when filter is active */
-button.active-button {
-  background-color: #265eb9;
-  color: #fff;
-  font-weight: bold;
-}
-/* Highlight selected dropdown option */
-.dropdown-content .selected {
-  background-color: #265eb9;
-  color: #fff;
-  font-weight: bold;
-}
-
-/* Highlight active filter button */
-button.active-filter {
-  background-color: #265eb9;
-  color: #fff;
-  font-weight: bold;
-}
-/* Highlight active filter for input container */
-.area-dropdown.active-filter {
-  background-color: #265eb9;
-  border-radius: 4px;
-  padding: 2px 5px;
-}
-
-.area-dropdown.active-filter .area-input {
-  color: #fff;
-  font-weight: bold;
-}
 /* Highlight selected dropdown option */
 .dropdown-content .selected {
   background-color: #265eb9;
@@ -206,7 +169,7 @@ button.active-filter {
 /* Active filter button and input */
 button.active-filter,
 .area-input.active-filter {
-  background-color: #265eb9; /* fills inside */
+  background-color: #265eb9;
   color: #fff;
   font-weight: bold;
   border: none;
@@ -214,7 +177,6 @@ button.active-filter,
   padding: 5px 10px;
 }
 
-/* Optional: make placeholder white when active */
 .area-input.active-filter::placeholder {
   color: #eee;
 }
