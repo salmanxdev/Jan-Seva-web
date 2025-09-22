@@ -1,5 +1,6 @@
 import './App.css';
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import Main from './layout/main/main';
 import DashboardPage from './page/dashboard-page/dashboardPage';
 import ReportsPage from './page/reports-page/reportsPage';
@@ -10,8 +11,29 @@ import SettingsPage from './page/settings-page/settingsPage';
 import LoginPage from './page/auth/loginPage';
 
 function App() {
-  // ✅ dynamically read login state from localStorage
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    localStorage.getItem("isLoggedIn") === "true"
+  );
+
+  useEffect(() => {
+    // ✅ Listen for storage updates
+    const handleStorageChange = () => {
+      setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
+    };
+
+    // ✅ Listen for custom "loginStateChanged" event (from LoginPage)
+    const handleCustomEvent = () => {
+      setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("loginStateChanged", handleCustomEvent);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("loginStateChanged", handleCustomEvent);
+    };
+  }, []);
 
   return (
     <div className="App">

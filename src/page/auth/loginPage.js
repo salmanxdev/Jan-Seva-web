@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./loginPage.css";
 import { handleLogin } from "./login";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +10,9 @@ const LoginPage = () => {
   const [error, setError] = useState("");
   const [uid, setUid] = useState("");
   const [role, setRole] = useState("");
-  const [loggedIn, setLoggedIn] = useState(false); // ✅ reactive state
+  const [loggedIn, setLoggedIn] = useState(
+    localStorage.getItem("isLoggedIn") === "true"
+  );
 
   const navigate = useNavigate();
 
@@ -30,18 +32,18 @@ const LoginPage = () => {
       setUid(result.uid);
       setRole(result.role);
 
-      // ✅ Save login state in localStorage
+      // ✅ Save login state
       localStorage.setItem("uid", result.uid);
       localStorage.setItem("role", result.role);
       localStorage.setItem("isLoggedIn", "true");
-      setLoggedIn(true); // ✅ update reactive state
+      setLoggedIn(true);
+
+      // ✅ Trigger custom event so App.js updates immediately
+      window.dispatchEvent(new Event("loginStateChanged"));
 
       alert(
         `✅ Login Success!\nUID: ${result.uid}\nRole: ${result.role}\nNavigating to dashboard...`
       );
-
-      navigate("/dashboard");
-
     } catch (err) {
       console.error("🔥 Login error:", err);
       setError(err.message || "Login failed");
@@ -54,11 +56,12 @@ const LoginPage = () => {
     }
   };
 
-  // If already loggedIn state is true, redirect to dashboard
-  if (loggedIn) {
-    navigate("/dashboard");
-    return null;
-  }
+  // ✅ redirect after state updates
+  useEffect(() => {
+    if (loggedIn) {
+      navigate("/dashboard");
+    }
+  }, [loggedIn, navigate]);
 
   return (
     <div className="login-container">
