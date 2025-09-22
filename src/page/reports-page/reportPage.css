@@ -107,7 +107,7 @@
 .report-card {
   display: flex;
   align-items: flex-start;
-  background: #fff;
+  background: #265eb9;
   border: 1px solid #ddd;
   border-radius: 12px;
   padding: 12px;
@@ -117,8 +117,8 @@
 
 /* Left image */
 .report-img {
-  width: 120px;
-  height: 100px;
+  width: 150px;
+  height: 150px;
   object-fit: cover;
   border-radius: 10px;
   margin-right: 16px;
@@ -128,7 +128,8 @@
 .report-content {
   flex: 1;
   font-size: 14px;
-  color: #333;
+  text-align: left;
+  color: #fff;
 }
 
 /* Right side actions */
