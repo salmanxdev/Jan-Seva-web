@@ -1,0 +1,40 @@
+.dashboard {
+  display: flex;               /* put cards in row */
+  justify-content: space-around; /* space evenly */
+  align-items: center;
+  margin: 20px;
+}
+
+.card {
+  flex: 1;                     /* equal width cards */
+  margin: 10px;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.card p {
+  font-size: 24px;
+}
+
+.blue {
+  background: #f5faff;
+  color: #0057d9;
+}
+
+.green {
+  background: #f6fff8;
+  color: #0f9d58;
+}
+
+.yellow {
+  background: #fffdf5;
+  color: #f4b400;
+}
